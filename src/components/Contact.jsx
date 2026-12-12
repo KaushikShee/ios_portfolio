@@ -1,9 +1,6 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
-function Contact() {
-    const ref = useRef(null)
-    const isInView = useInView(ref, { once: true, margin: '-100px' })
+export default function Contact() {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' })
     const [status, setStatus] = useState({ type: '', message: '' })
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -39,10 +36,10 @@ function Contact() {
             } else {
                 throw new Error(result.message || 'Failed to send')
             }
-        } catch (error) {
+        } catch {
             // Fallback to mailto if Web3Forms fails or not configured
             const { name, email, message } = formData
-            const mailtoLink = `mailto:kaushikshee901@gmail.com?subject=Portfolio Contact from ${name}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`
+            const mailtoLink = `mailto:kaushikshee901@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`
             window.location.href = mailtoLink
             setStatus({ type: 'info', message: 'Opening your email client...' })
         } finally {
@@ -59,160 +56,28 @@ function Contact() {
         }
     }
 
-    const socialLinks = [
-        { href: 'mailto:kaushikshee901@gmail.com', icon: 'fas fa-envelope' },
-        { href: 'https://linkedin.com/in/kaushikshee', icon: 'fab fa-linkedin-in' },
-        { href: 'https://github.com/kaushikshee', icon: 'fab fa-github' },
-    ]
-
     return (
-        <section id="contact" className="contact" ref={ref}>
-            <div className="container">
-                <motion.h2
-                    className="contact-title"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5 }}
-                >
-                    Let's Work <span className="accent">Together</span>
-                </motion.h2>
-
-                <motion.p
-                    className="contact-subtitle"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                >
-                    Have a project in mind? Let's create something amazing.
-                </motion.p>
-
-                <motion.form
-                    className="contact-form"
-                    onSubmit={handleSubmit}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                    <div className="form-row">
-                        <motion.div
-                            className="form-group"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={isInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ delay: 0.3 }}
-                        >
-                            <label htmlFor="name">Name</label>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                placeholder="Your name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                required
-                                disabled={isSubmitting}
-                            />
-                        </motion.div>
-                        <motion.div
-                            className="form-group"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={isInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ delay: 0.3 }}
-                        >
-                            <label htmlFor="email">Email</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="your@email.com"
-                                value={formData.email}
-                                onChange={handleChange}
-                                required
-                                disabled={isSubmitting}
-                            />
-                        </motion.div>
+        <section id="contact" className="contact">
+            <div className="wrap">
+                <div>
+                    <p className="availability">Available for work</p>
+                    <h2>Let’s talk<span>.</span></h2>
+                    <a className="email" href="mailto:kaushikshee901@gmail.com">kaushikshee901@gmail.com</a>
+                    <div className="socials">
+                        <a href="https://linkedin.com/in/kaushikshee" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/kaushikshee" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
-
-                    <motion.div
-                        className="form-group"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ delay: 0.4 }}
-                    >
-                        <label htmlFor="message">Message</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="5"
-                            placeholder="Tell me about your project..."
-                            value={formData.message}
-                            onChange={handleChange}
-                            required
-                            disabled={isSubmitting}
-                        />
-                    </motion.div>
-
-                    {status.message && (
-                        <motion.div
-                            className={`form-status ${status.type}`}
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <i className={status.type === 'success' ? 'fas fa-check-circle' : 'fas fa-info-circle'} />
-                            {status.message}
-                        </motion.div>
-                    )}
-
-                    <motion.button
-                        type="submit"
-                        className="btn-submit"
-                        whileHover={!isSubmitting ? { scale: 1.02, y: -3 } : {}}
-                        whileTap={!isSubmitting ? { scale: 0.98 } : {}}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ delay: 0.5 }}
-                        disabled={isSubmitting}
-                    >
-                        {isSubmitting ? (
-                            <>
-                                <span className="loading-spinner" />
-                                Sending...
-                            </>
-                        ) : (
-                            <>
-                                Send Message
-                                <i className="fas fa-paper-plane" />
-                            </>
-                        )}
-                    </motion.button>
-                </motion.form>
-
-                <motion.div
-                    className="contact-links"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.6 }}
-                >
-                    {socialLinks.map((social, index) => (
-                        <motion.a
-                            key={index}
-                            href={social.href}
-                            target={social.href.startsWith('http') ? '_blank' : undefined}
-                            rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                            className="contact-link-item"
-                            whileHover={{ y: -5, scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                            transition={{ delay: 0.7 + index * 0.1 }}
-                        >
-                            <i className={social.icon} />
-                        </motion.a>
-                    ))}
-                </motion.div>
+                </div>
+                <form onSubmit={handleSubmit}>
+                    <label>Your name<input name="name" autoComplete="name" required value={formData.name} onChange={handleChange} /></label>
+                    <label>Email address<input type="email" name="email" autoComplete="email" required value={formData.email} onChange={handleChange} /></label>
+                    <label>Message<textarea name="message" rows={4} required value={formData.message} onChange={handleChange} /></label>
+                    <button type="submit" className="button primary" disabled={isSubmitting}>
+                        {isSubmitting ? 'Sending…' : 'Send message'}
+                    </button>
+                    <p role="status">{status.message}</p>
+                </form>
             </div>
         </section>
     )
 }
-
-export default Contact

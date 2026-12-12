@@ -1,19 +1,10 @@
-import { motion } from 'framer-motion'
-
-function Footer() {
+export default function Footer() {
     return (
-        <motion.footer
-            className="footer"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-        >
-            <div className="container">
-                <p>&copy; 2026 Kaushik Shee. All rights reserved.</p>
+        <footer>
+            <div className="wrap">
+                <small>© {new Date().getFullYear()} Kaushik Shee</small>
+                <a href="#home">Back to top</a>
             </div>
-        </motion.footer>
+        </footer>
     )
 }
-
-export default Footer
