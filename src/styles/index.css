@@ -85,27 +85,30 @@ p, li { line-height: 1.55; letter-spacing: -.012em; }
 .connect { min-height: 44px; padding: 0 26px; }
 .menu { display: none; }
 
-/* Artwork, pointer trail and text occupy separate layers. */
+/* Keep the character and the entire desk in view at every width. */
 .hero {
     display: flex;
     position: relative;
     overflow: hidden;
     isolation: isolate;
     min-height: clamp(650px, 87svh, 980px);
-    padding: 138px 0 76px;
+    padding: 114px 0 44px;
     align-items: center;
     color: white;
-    background: #030201;
+    background: #000;
+}
+.hero .wrap {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    align-items: center;
 }
 .studio {
-    position: absolute;
-    bottom: 0;
-    left: 3%;
-    width: 103%;
+    width: 116%;
     max-width: none;
-    height: min(89%, 55vw);
-    z-index: -2;
-    mask-image: linear-gradient(transparent 0%, black 13%);
+    margin-left: -8%;
+    height: auto;
+    mix-blend-mode: screen;
+    animation: enter .85s ease-out both;
 }
 .hero-color-trail {
     position: absolute;
@@ -125,7 +128,7 @@ p, li { line-height: 1.55; letter-spacing: -.012em; }
 }
 .intro { display: flex; align-items: center; gap: 13px; font-size: clamp(18px, 1.45vw, 24px); letter-spacing: -.025em; font-weight: 480; }
 .intro img { border-radius: 50%; border: 1px solid #fff6; }
-h1 { margin: 26px 0 22px; font-size: clamp(58px, 5.42vw, 96px); font-weight: 510; line-height: 1.04; }
+h1 { margin: 26px 0 22px; font-size: min(5.42vw, 81px); font-weight: 510; line-height: 1.04; }
 .hero-copy p { color: #d3d2d3; max-width: min(38vw, 570px); font-size: clamp(18px, 1.5vw, 25px); line-height: 1.48; letter-spacing: -.02em; text-wrap: balance; }
 .actions { display: flex; gap: 14px; margin-top: 36px; }
 .brands {
@@ -251,7 +254,7 @@ footer small { font-size: 14px; color: #cecece; }
     :root { --width: 90%; }
     .hero { min-height: clamp(590px, 75svh, 760px); }
     .hero-copy p { max-width: 42vw; }
-    .studio { height: min(86%, 62vw); width: 115%; left: -1%; }
+    h1 { font-size: 5.7vw; }
     .skill-grid { grid-template-columns: repeat(2, 1fr); }
     .project { aspect-ratio: 1.08; }
     .profile, .contact .wrap, .history-row { gap: 6%; }
@@ -266,9 +269,9 @@ footer small { font-size: 14px; color: #cecece; }
     .masthead.expanded { background: #171717; border-radius: 14px 14px 0 0; border-bottom-color: transparent; }
     .expanded nav { display: grid; position: absolute; inset: 100% -1px auto; background: #171717; border-radius: 0 0 14px 14px; padding: 8px 20px 16px; gap: 4px; }
     .masthead nav a { border-top: 1px solid #ffffff26; padding: 13px 0; }
-    h1 { font-size: 6.3vw; }
-    .hero { min-height: 575px; padding: 122px 0 68px; }
-    .studio { height: 80%; width: 118%; }
+    h1 { font-size: 6.1vw; }
+    .hero { min-height: 550px; padding: 106px 0 50px; }
+    .hero .wrap { grid-template-columns: 55% 45%; }
     .hero-copy p { max-width: 46vw; }
     .actions .button { padding-inline: 18px; font-size: 15px; min-height: 50px; }
     .brands { padding: 0; }
@@ -283,8 +286,9 @@ footer small { font-size: 14px; color: #cecece; }
 }
 @media (max-width: 700px) {
     :root { --space: 58px; }
-    .hero { display: block; min-height: 0; padding: 120px 0 min(80vw, 450px); }
-    .studio { width: min(164vw, 930px); height: min(77vw, 435px); left: auto; right: -3%; mask-image: linear-gradient(transparent, black 18%); }
+    .hero { display: block; min-height: 0; padding: 112px 0 22px; }
+    .hero .wrap { grid-template-columns: 100%; gap: 24px; }
+    .studio { width: min(111%, 510px); margin: 0; justify-self: center; }
     .intro { font-size: 17px; gap: 10px; }
     .intro img { width: 37px; height: 37px; }
     h1 { font-size: 10.15vw; margin: 22px 0 18px; }

@@ -5,7 +5,6 @@ export default function Hero() {
     return (
         <>
             <section className="hero" id="home">
-                <img className="studio" src="/mobile-studio.jpg" fetchPriority="high" alt="" />
                 <HeroColorTrail />
                 <div className="wrap">
                     <div className="hero-copy">
@@ -22,6 +21,8 @@ export default function Hero() {
                             </a>
                         </div>
                     </div>
+                    <img className="studio" src="/developer-studio.jpg" width="1402" height="1122"
+                        fetchPriority="high" alt="3D illustration of Kaushik coding with a mobile app preview on his monitor" />
                 </div>
             </section>
             <div className="brands wrap">

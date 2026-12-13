@@ -1,6 +1,6 @@
 # Portfolio preview assets
 
-The hero uses original AI-generated phone artwork. The portrait, Marina Home logo and BinSina logo came from the existing portfolio.
+The hero uses a 3D-style AI illustration of Kaushik developing a mobile app, based on his existing portrait. The portrait, Marina Home logo and BinSina logo came from the existing portfolio.
 
 | File | Source and use |
 | --- | --- |
