@@ -36,7 +36,7 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { font-weight: 520; line-height: 1.06; letter-spacing: -.055em; }
 h2 { font-size: clamp(44px, 4.5vw, 76px); }
 h3 { font-size: clamp(26px, 2.35vw, 40px); letter-spacing: -.04em; }
-h1 span, h2 span, .monogram span { color: var(--accent); }
+.role-end, h2 span, .monogram span { color: var(--accent); }
 p, li { line-height: 1.55; letter-spacing: -.012em; }
 .button {
     min-height: 56px;
@@ -129,6 +129,35 @@ p, li { line-height: 1.55; letter-spacing: -.012em; }
 .intro { display: flex; align-items: center; gap: 13px; font-size: clamp(18px, 1.45vw, 24px); letter-spacing: -.025em; font-weight: 480; }
 .intro img { border-radius: 50%; border: 1px solid #fff6; }
 h1 { margin: 26px 0 22px; font-size: min(5.42vw, 81px); font-weight: 510; line-height: 1.04; }
+.role {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 2lh;
+    white-space: pre;
+}
+/* The final letters reserve their width while the temporary glyphs shuffle. */
+.role-line [data-glyph] { position: relative; color: transparent; }
+.role-line [data-glyph]::after {
+    content: attr(data-glyph);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ff987c;
+}
+.role-end::after {
+    content: '';
+    display: inline-block;
+    height: .88em;
+    width: .045em;
+    margin-left: .1em;
+    vertical-align: -.1em;
+    background: currentColor;
+    animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+    50% { opacity: 0; }
+}
 .hero-copy p { color: #d3d2d3; max-width: min(38vw, 570px); font-size: clamp(18px, 1.5vw, 25px); line-height: 1.48; letter-spacing: -.02em; text-wrap: balance; }
 .actions { display: flex; gap: 14px; margin-top: 36px; }
 .brands {
@@ -322,6 +351,7 @@ footer small { font-size: 14px; color: #cecece; }
     .skill p { grid-column: 1/-1; }
 }
 @media (prefers-reduced-motion: reduce) {
+    .role-end::after { display: none; }
     :root { scroll-behavior: auto; }
     *, *::after, *::before { animation: none !important; transition: none !important; }
 }

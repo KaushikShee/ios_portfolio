@@ -1,4 +1,5 @@
 import { Download } from 'lucide-react'
+import RoleHeadline from './RoleHeadline'
 import HeroColorTrail from './HeroColorTrail'
 
 export default function Hero() {
@@ -12,8 +13,8 @@ export default function Hero() {
                             <img src="/picc.png" alt="" width="44" height="44" />
                             Hi, I’m Kaushik Shee
                         </div>
-                        <h1>iOS &amp; React Native<br />Developer<span>.</span></h1>
-                        <p>I build shopping apps for iOS and Android at Codilar, from product discovery to checkout.</p>
+                        <RoleHeadline />
+                        <p>At Codilar, I use Swift, SwiftUI, and UIKit to build shopping apps for iPhone.</p>
                         <div className="actions">
                             <a href="#projects" className="button primary">Explore work</a>
                             <a href="/kaushik.pdf" download="Kaushik_Shee_Resume.pdf" className="button outline">
