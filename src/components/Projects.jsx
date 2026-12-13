@@ -4,6 +4,24 @@ import Reveal from './Reveal'
 
 const projects = [
     {
+        id: 'veppy',
+        name: 'Veppy',
+        platform: 'iOS',
+        image: '/veppy-shopping.jpg',
+        featured: true,
+        tagline: 'A web storefront with native iOS sign-in',
+        role: 'iOS Developer · Codilar',
+        summary: 'Veppy is a UAE marketplace for fashion, beauty, electronics and home goods. I helped build its iOS app, combining the existing web storefront with native sign-in.',
+        contributions: [
+            'Used WKWebView to embed Veppy’s existing web app in a native iOS wrapper.',
+            'Added native sign-in so shoppers could use their Google, Facebook or Apple account.',
+            'Helped integrate analytics into the iOS app.',
+        ],
+        tech: 'WebKit (WKWebView), Google Sign-In, Facebook Login and Sign in with Apple',
+        website: 'https://veppy.com/',
+        store: 'https://apps.apple.com/ae/app/veppy/id1628509579',
+    },
+    {
         id: 'bateel-case-study',
         name: 'Bateel',
         platform: 'iOS & Android',
@@ -70,8 +88,10 @@ function ProjectDetails({ project, onDismiss }) {
         <dialog ref={dialog} aria-labelledby="project-title"
             onCancel={onDismiss} onClick={event => { if (event.target === dialog.current) onDismiss() }}>
             <article>
-                <button type="button" className="close" aria-label="Close project" onClick={onDismiss}><X /></button>
-                <p className="meta">{project.role}</p>
+                <header className="project-header">
+                    <p className="meta">{project.role}</p>
+                    <button type="button" className="close" aria-label="Close project" onClick={onDismiss}><X /></button>
+                </header>
                 <h2 id="project-title">{project.name}<span>.</span></h2>
                 <p className="summary">{project.summary}</p>
                 <h3>My contributions</h3>
@@ -85,7 +105,12 @@ function ProjectDetails({ project, onDismiss }) {
                 )}
                 <h3>Technology</h3>
                 <p>{project.tech}</p>
-                {project.store && <a href={project.store} className="button dark" target="_blank" rel="noopener noreferrer">View on the App Store</a>}
+                {project.store && (
+                    <div className="project-links">
+                        <a href={project.store} className="button dark" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        {project.website && <a href={project.website} className="text-link" target="_blank" rel="noopener noreferrer">Visit {project.name}</a>}
+                    </div>
+                )}
             </article>
         </dialog>
     )
@@ -112,7 +137,8 @@ export default function Projects() {
             <Reveal><h2>Selected work<span>.</span></h2></Reveal>
             <div className="cards">
                 {projects.map((project, i) =>
-                    <Reveal key={project.id} delay={i % 2 * 0.06}>
+                    <Reveal key={project.id} className={project.featured ? 'featured-project' : undefined}
+                        delay={!project.featured && i % 2 === 0 ? 0.06 : 0}>
                         <a className="project" href={'#' + project.id} aria-haspopup="dialog">
                             <img src={project.image} loading="lazy" alt="" />
                             <span className="platform">{project.platform}</span>

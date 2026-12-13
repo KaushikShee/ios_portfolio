@@ -2,7 +2,7 @@ import { Smartphone, Layers, Database, Languages } from 'lucide-react'
 import Reveal from './Reveal'
 
 const groups = [
-    [Smartphone, 'Native iOS', 'Swift, SwiftUI, UIKit, Xcode, Swift Package Manager and CocoaPods'],
+    [Smartphone, 'Native iOS', 'Swift, SwiftUI, UIKit, WKWebView, Xcode, Swift Package Manager and CocoaPods'],
     [Layers, 'Cross-platform apps', 'React Native, Expo, TypeScript, Zustand, MMKV and Reanimated'],
     [Database, 'Commerce and APIs', 'Magento 2, Apollo GraphQL, REST APIs and Firebase'],
     [Languages, 'Testing and localization', 'Jest, Sentry, i18next and Arabic right-to-left layouts'],

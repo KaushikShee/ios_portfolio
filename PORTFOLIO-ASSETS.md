@@ -4,6 +4,7 @@ The hero uses a 3D-style AI illustration of Kaushik developing a mobile app, bas
 
 | File | Source and use |
 | --- | --- |
+| `veppy-shopping.jpg`, `veppy-codilar.png` | [Codilar’s Veppy case study](https://www.codilar.com/case-study-veppy/) provided the marketplace photograph and Veppy wordmark. The case study describes separate infrastructure work. |
 | `bateel.png`, `codilar.png` | [Codilar](https://www.codilar.com/) brand marks |
 | `gifting.jpg` | [Bateel Medjool dates](https://prod-bateel.gumlet.io/media/wysiwyg/medjool/03-stuffed-medjool.jpg) |
 | `pharmacy.jpg` | [BinSina Pharmacy in Dubai Design District](https://dubailocal.ae/business/binsina-pharmacy-d3) via Dubai Local |

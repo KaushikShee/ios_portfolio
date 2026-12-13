@@ -28,6 +28,7 @@ export default function Hero() {
             </section>
             <div className="brands wrap">
                 <p>Brands I’ve built apps for</p>
+                <img className="veppy-logo" src="/veppy-codilar.png" alt="Veppy" />
                 <img className="bateel-logo" src="/bateel.png" alt="Bateel" />
                 <img className="marina-logo" src="/MHLOGO3.avif" alt="Marina Home" />
                 <img className="binsina-logo" src="/BinSina_300x300-02.webp" alt="BinSina Pharmacy" />
